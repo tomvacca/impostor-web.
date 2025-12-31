@@ -1,0 +1,174 @@
+:root{
+  --bg:#0b0b0f;
+  --card:#14141b;
+  --muted:#9aa0a6;
+  --text:#f2f3f5;
+  --accent:#4f8cff;
+  --danger:#ff5a6a;
+  --ok:#42d392;
+  --radius:16px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px;
+  background:rgba(10,10,14,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand{ font-weight:800; font-size:18px; letter-spacing:.4px; }
+.nav{ display:flex; gap:8px; flex-wrap:wrap; }
+.tab{
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+}
+.tab:hover{ border-color: rgba(255,255,255,0.28); }
+
+.container{
+  max-width:920px;
+  margin:0 auto;
+  padding:16px;
+}
+
+.h1{ font-size:34px; font-weight:900; margin:10px 0 6px; }
+.sub{ color:var(--muted); margin:0 0 16px; }
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:12px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--radius);
+  padding:14px;
+}
+.card h3{ margin:0 0 8px; }
+.card p{ margin:0; color:var(--muted); }
+
+.btn{
+  width:100%;
+  padding:14px 14px;
+  border:none;
+  border-radius:14px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex; gap:10px; align-items:center; justify-content:center;
+}
+.btn.primary{ background:var(--accent); color:white; }
+.btn.secondary{ background:rgba(255,255,255,0.08); color:var(--text); border:1px solid rgba(255,255,255,0.10); }
+.btn.danger{ background:var(--danger); color:white; }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+
+.row{ display:flex; gap:10px; align-items:center; }
+.row > * { flex:1; }
+
+label{ display:block; font-weight:700; margin:10px 0 6px; }
+input, select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:rgba(0,0,0,0.20);
+  color:var(--text);
+}
+input::placeholder{ color: rgba(255,255,255,0.35); }
+
+.hr{ height:1px; background:rgba(255,255,255,0.08); margin:14px 0; }
+
+.list{
+  display:flex; flex-direction:column; gap:10px;
+}
+.listItem{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:14px;
+  padding:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.badge{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.10);
+  color:var(--muted);
+}
+
+.bigTitle{ font-size:28px; font-weight:900; margin:8px 0 6px; }
+.center{ text-align:center; }
+
+.coverBox{
+  position:relative;
+  height:240px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,0.10);
+  background:rgba(255,255,255,0.06);
+  overflow:hidden;
+}
+
+.cover{
+  position:absolute; inset:0;
+  background:rgba(0,0,0,0.88);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  user-select:none;
+  touch-action:none;
+}
+.cover .emoji{ font-size:40px; }
+.cover .title{ font-size:20px; font-weight:900; }
+.cover .hint{ color:rgba(255,255,255,0.75); }
+
+.revealed{
+  position:absolute; inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:16px;
+  gap:8px;
+}
+.word{
+  font-size:34px;
+  font-weight:950;
+  letter-spacing:.2px;
+}
+.muted{ color:var(--muted); }
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  background:rgba(20,20,27,0.95);
+  border:1px solid rgba(255,255,255,0.10);
+  color:var(--text);
+  padding:12px 14px;
+  border-radius:14px;
+  max-width:min(520px, 92vw);
+}
+.cover.isHidden{
+  opacity:0;
+  pointer-events:none;
+  transform: translateY(-10px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+

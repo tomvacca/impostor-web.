@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Impostor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Impostor</div>
+    <nav class="nav">
+      <button class="tab" data-route="home">Inicio</button>
+      <button class="tab" data-route="lists">Mis listas</button>
+      <button class="tab" data-route="create">Nueva partida</button>
+      <button class="tab" data-route="game" id="resumeBtn" hidden>Volver</button>
+    </nav>
+  </header>
+
+  <!-- ESTO ES CLAVE -->
+  <main id="app" class="container"></main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- defer para que cargue después del DOM -->
+  <script defer src="./storage.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
+
+
